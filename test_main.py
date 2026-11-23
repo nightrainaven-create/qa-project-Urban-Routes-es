@@ -4,6 +4,7 @@ from selenium.webdriver import Keys
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
+from page import UrbanRoutesPage
 
 
 # no modificar
@@ -34,38 +35,19 @@ def retrieve_phone_code(driver) -> str:
         return code
 
 
-class UrbanRoutesPage:
-    from_field = (By.ID, 'from')
-    to_field = (By.ID, 'to')
-
-    def __init__(self, driver):
-        self.driver = driver
-
-    def set_from(self, from_address):
-        self.driver.find_element(*self.from_field).send_keys(from_address)
-
-    def set_to(self, to_address):
-        self.driver.find_element(*self.to_field).send_keys(to_address)
-
-    def get_from(self):
-        return self.driver.find_element(*self.from_field).get_property('value')
-
-    def get_to(self):
-        return self.driver.find_element(*self.to_field).get_property('value')
-
-
-
 class TestUrbanRoutes:
 
     driver = None
 
     @classmethod
     def setup_class(cls):
-        # no lo modifiques, ya que necesitamos un registro adicional habilitado para recuperar el código de confirmación del teléfono
-        from selenium.webdriver import DesiredCapabilities
-        capabilities = DesiredCapabilities.CHROME
-        capabilities["goog:loggingPrefs"] = {'performance': 'ALL'}
-        cls.driver = webdriver.Chrome(desired_capabilities=capabilities)
+        from selenium.webdriver.chrome.options import Options
+        from selenium.webdriver.chrome.service import Service
+        from webdriver_manager.chrome import ChromeDriverManager
+        options = Options()
+        options.set_capability("goog:loggingPrefs", {'performance': 'ALL'})
+        service = Service(ChromeDriverManager().install())
+        cls.driver = webdriver.Chrome(service=service, options=options)
 
     def test_set_route(self):
         self.driver.get(data.urban_routes_url)
@@ -76,7 +58,50 @@ class TestUrbanRoutes:
         assert routes_page.get_from() == address_from
         assert routes_page.get_to() == address_to
 
+        # Paso intermedio: pulsar Pedir un taxi
+        routes_page.click_request_taxi()
+
+        # Paso 2: seleccionar tarifa Comfort
+        routes_page.select_comfort()
+
+        # Paso 3: introducir número de teléfono
+        routes_page.click_phone_button()
+        routes_page.set_phone(data.phone_number)
+        routes_page.click_next_button()
+        code = retrieve_phone_code(self.driver)
+        routes_page.set_sms_code(code)
+        routes_page.click_confirm_sms()
+
+        # Paso 4: abrir método de pago
+        routes_page.click_payment_method()
+        routes_page.click_add_card()
+        routes_page.set_card_number(data.card_number)
+        routes_page.set_card_code(data.card_code)
+        routes_page.click_add_card_submit()
+        routes_page.close_payment_method()
+
+        # Paso 5: escribir mensaje para el conductor
+        routes_page.set_message_for_driver(data.message_for_driver)
+
+        # Paso 6: pedir manta y pañuelos
+        routes_page.click_blanket_switch()
+
+        # Paso 7: pedir dos helados
+        routes_page.click_ice_cream_plus()
+        routes_page.click_ice_cream_plus()
+
+        # Paso 8: solicitar taxi y comprobar el modal de búsqueda
+        routes_page.click_order_taxi()
+
+        modal = routes_page.wait_for_search_taxi_modal()
+
+        assert modal.is_displayed()
+
+        # Paso 9: esperar la información del conductor
+        driver_info = routes_page.wait_for_driver_info()
+        assert driver_info
 
     @classmethod
     def teardown_class(cls):
         cls.driver.quit()
+
