@@ -1,129 +1,118 @@
-# Urban Routes – Automated Testing
+# Urban Routes – Automatización de Pruebas
 
-## 1. Descripción del proyecto
+## Descripción del proyecto
 
-Este proyecto tiene como objetivo automatizar las pruebas del proceso de solicitud de un taxi en la aplicación web **Urban Routes**.
+Este proyecto consiste en la automatización de pruebas funcionales de la aplicación web **Urban Routes**, con el objetivo de verificar el correcto funcionamiento de sus principales funcionalidades relacionadas con la solicitud de viajes.
 
-Mediante Selenium WebDriver y Python, se automatiza el flujo de solicitud de un vehículo, verificando las principales funcionalidades de la aplicación desde la configuración de la ruta hasta la aparición de la información del conductor.
+Se desarrollaron pruebas automatizadas utilizando Python, Selenium y Pytest, siguiendo el patrón de diseño Page Object Model (POM) para organizar el código, facilitar su mantenimiento y mejorar su reutilización.
 
-## 2. Funcionalidades automatizadas
+## Tecnologías utilizadas
 
-Las pruebas cubren las siguientes acciones:
+- **Python:** lenguaje de programación utilizado para desarrollar las pruebas.
+- **Selenium WebDriver:** automatización de la interacción con el navegador.
+- **Pytest:** ejecución y organización de los casos de prueba.
+- **WebDriver Manager:** gestión automática del controlador del navegador.
+- **Google Chrome:** navegador utilizado para ejecutar las pruebas.
 
-1. Configurar las direcciones de origen y destino.
-2. Seleccionar la tarifa Comfort.
-3. Introducir el número de teléfono.
-4. Obtener e introducir el código de confirmación SMS.
-5. Agregar una tarjeta de crédito.
-6. Escribir un mensaje para el conductor.
-7. Solicitar una manta y pañuelos.
-8. Solicitar dos helados.
-9. Confirmar la aparición del modal de búsqueda de taxi.
-10. Esperar la información del conductor (verificación opcional).
-
-## 3. Tecnologías y herramientas utilizadas
-
-| Tecnología | Descripción |
-|---|---|
-| Python | Lenguaje de programación utilizado para desarrollar las pruebas. |
-| Selenium WebDriver | Automatización de la interacción con el navegador web. |
-| Pytest | Framework utilizado para ejecutar y organizar las pruebas automatizadas. |
-| ChromeDriver | Controlador que permite la comunicación entre Selenium y Google Chrome. |
-| WebDriver Manager | Herramienta para gestionar la instalación de ChromeDriver. |
-| Git | Control de versiones del proyecto. |
-| GitHub | Plataforma para alojar y compartir el repositorio. |
-| PyCharm | Entorno de desarrollo utilizado para escribir y ejecutar el código. |
-
-### Técnicas de automatización aplicadas
-
-- **Page Object Model (POM):** separación de los localizadores y métodos de interacción con la página en la clase `UrbanRoutesPage`.
-- **Localizadores de Selenium:** utilización de ID, XPath, CSS Selector y Class Name para identificar elementos.
-- **Explicit Waits:** uso de `WebDriverWait` y condiciones esperadas para esperar la disponibilidad y visibilidad de los elementos.
-- **Assertions:** comprobaciones mediante `assert` para verificar los resultados esperados.
-- **Keyboard Actions:** utilización de `Keys.TAB` para cambiar el enfoque del campo CVV y activar el botón de agregar tarjeta.
-- **Browser Performance Logs:** utilización de registros de rendimiento de Chrome para recuperar el código de confirmación SMS mediante la función `retrieve_phone_code()`.
-
-## 4. Estructura del proyecto
+## Estructura del proyecto
 
 ```text
 qa-project-Urban-Routes-es/
 │
 ├── data.py
-├── helpers.py
 ├── page.py
 ├── test_main.py
 └── README.md
 ```
 
-**Descripción de los archivos:**
+### Descripción de los archivos
 
-- `data.py`: contiene los datos de prueba utilizados en la automatización, como direcciones, número de teléfono, datos de tarjeta y mensaje para el conductor.
-- `helpers.py`: contiene funciones auxiliares utilizadas durante las pruebas, incluida la recuperación del código de confirmación SMS.
-- `page.py`: contiene la clase `UrbanRoutesPage`, sus localizadores y los métodos para interactuar con los elementos de la aplicación.
-- `test_main.py`: contiene los casos de prueba y la secuencia automatizada para solicitar un taxi.
-- `README.md`: documentación del proyecto e instrucciones de ejecución.
+- `data.py`: contiene los datos de prueba utilizados durante la ejecución.
+- `page.py`: contiene los localizadores y métodos para interactuar con los elementos de la aplicación.
+- `test_main.py`: contiene los casos de prueba automatizados y sus respectivas validaciones.
+- `README.md`: documentación general del proyecto.
 
-## 5. Requisitos previos
+## Pruebas automatizadas
 
-Antes de ejecutar las pruebas, es necesario tener instalado:
+Se implementaron ocho casos de prueba independientes:
 
-- Python.
-- Google Chrome.
-- Git (opcional, para clonar el repositorio).
-- Un entorno de desarrollo como PyCharm o Visual Studio Code.
+| N.º | Caso de prueba | Validación |
+|---|---|---|
+| 1 | Configuración de la ruta | Verifica las direcciones de origen y destino. |
+| 2 | Selección de tarifa Comfort | Comprueba que la tarifa Comfort esté seleccionada. |
+| 3 | Confirmación del número telefónico | Verifica que el número confirmado aparezca en el formulario. |
+| 4 | Agregar tarjeta bancaria | Comprueba que el método de pago seleccionado sea Tarjeta. |
+| 5 | Mensaje para el conductor | Verifica que se muestre el mensaje «Vamos al museo» y que no aparezca el error de longitud máxima. |
+| 6 | Manta y pañuelos | Comprueba que la opción esté activada. |
+| 7 | Solicitud de dos helados | Verifica que el contador de helados tenga exactamente dos unidades. |
+| 8 | Ventana de búsqueda de taxi | Comprueba que la ventana de búsqueda se muestre correctamente. |
 
-También se requiere conexión a Internet para acceder a la aplicación Urban Routes y descargar las dependencias necesarias.
+## Arquitectura del proyecto
 
-## 6. Instalación y configuración
+Se utilizó el patrón **Page Object Model (POM)** para separar la lógica de interacción con la interfaz de usuario de los casos de prueba.
 
-### Paso 1. Clonar el repositorio
+Esta organización permite:
+
+- Centralizar los localizadores de los elementos web.
+- Reutilizar métodos de interacción.
+- Mantener los casos de prueba independientes.
+- Facilitar la actualización y el mantenimiento del código.
+- Separar las acciones de las validaciones.
+
+## Instalación y configuración
+
+### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/nightrainaven-create/qa-project-Urban-Routes-es.git
 ```
 
-### Paso 2. Entrar en el directorio del proyecto
+### 2. Acceder al directorio del proyecto
 
 ```bash
 cd qa-project-Urban-Routes-es
 ```
 
-### Paso 3. Instalar las dependencias
+### 3. Crear un entorno virtual
+
+```bash
+python -m venv .venv
+```
+
+### 4. Activar el entorno virtual
+
+En Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### 5. Instalar las dependencias
 
 ```bash
 pip install selenium pytest webdriver-manager
 ```
 
-## 7. Ejecución de las pruebas
+## Ejecución de las pruebas
 
-Para ejecutar el caso de prueba completo, utiliza el siguiente comando desde el directorio raíz del proyecto:
-
-```bash
-pytest test_main.py
-```
-
-Para obtener información más detallada durante la ejecución:
+Para ejecutar todos los casos de prueba:
 
 ```bash
-pytest -v test_main.py
+pytest -v
 ```
 
-### Resultado esperado
+Para ejecutar un caso de prueba específico:
 
-Si todas las verificaciones se ejecutan correctamente, Pytest mostrará un resultado similar a:
-
-```text
-============================= test session starts =============================
-
-test_main.py::TestUrbanRoutes::test_set_route PASSED
-
-============================== 1 passed ==============================
+```bash
+pytest -v test_main.py::TestUrbanRoutes::test_set_route
 ```
 
-El resultado `PASSED` indica que la prueba terminó correctamente y que las aserciones implementadas fueron satisfactorias.
+## Resultados de ejecución
 
-## 8. Autor
+Se ejecutaron los ocho casos de prueba automatizados y todos finalizaron correctamente.
 
-Proyecto desarrollado como parte de las actividades prácticas del programa de formación QA Engineer de TripleTen.
+**Resultado: 8 pruebas aprobadas de 8 ejecutadas (100 %).**
 
-**Repositorio:** [qa-project-Urban-Routes-es](https://github.com/nightrainaven-create/qa-project-Urban-Routes-es)
+## Repositorio
+
+[Consultar el código fuente en GitHub](https://github.com/nightrainaven-create/qa-project-Urban-Routes-es)
